@@ -3,153 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workkit Hero Recreation</title>
+    <title>Workkit Hero</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Typography Utilities */
-        .text-balance { text-wrap: balance; }
-        .text-pretty { text-wrap: pretty; }
-
-        /* Animation keyframes */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-                filter: blur(4px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(1.05);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        /* Base animation classes */
         .animate-fade-in-up {
             opacity: 0;
-            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-fade-in {
             opacity: 0;
-            animation: fadeIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-scale-in {
             opacity: 0;
-            animation: scaleIn 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Staggered delays */
         .delay-0 { animation-delay: 0ms; }
         .delay-100 { animation-delay: 100ms; }
         .delay-200 { animation-delay: 200ms; }
         .delay-300 { animation-delay: 300ms; }
         .delay-400 { animation-delay: 400ms; }
-        .delay-500 { animation-delay: 500ms; }
-        .delay-600 { animation-delay: 600ms; }
-        .delay-700 { animation-delay: 700ms; }
 
-        /* Accessibility */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+
         @media (prefers-reduced-motion: reduce) {
-            .animate-fade-in-up,
-            .animate-fade-in,
-            .animate-scale-in {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
                 animation: none;
                 opacity: 1;
                 transform: none;
-                filter: none;
             }
+        }
+
+        /* Custom utility for the extremely tight tracking on the logo */
+        .tracking-logo {
+            letter-spacing: -0.08em;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-white antialiased overflow-hidden font-sans">
+<body class="antialiased bg-[#0a0a0a] text-white font-sans overflow-x-hidden selection:bg-white selection:text-black">
 
-    <!-- Main Hero Container -->
-    <main class="relative h-screen w-full flex flex-col justify-between">
+    <section class="relative h-screen w-full min-h-[600px] flex flex-col justify-between overflow-hidden">
         
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0 overflow-hidden">
-            <!-- Using a placeholder that mimics the warm, architectural tone of the original office image -->
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
             <img 
-                src="https://placehold.co/1920x1080/9ca3af/ffffff?text=Modern+Office+Interior" 
-                alt="Modern Office Interior" 
+                src="https://placehold.co/1920x1080/0f172a/ffffff?text=Architecture+Project" 
+                alt="Fujimoto Inc. Building at night" 
                 class="w-full h-full object-cover animate-scale-in delay-0"
-            >
-            <!-- Overlay to ensure text contrast -->
-            <div class="absolute inset-0 bg-black/20 animate-fade-in delay-0"></div>
+            />
+            <!-- Gradient overlay to ensure text readability while keeping the image visible -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50 animate-fade-in delay-100"></div>
         </div>
 
-        <!-- Navigation Header -->
-        <header class="relative z-20 w-full px-6 py-6 md:px-10 md:py-8 flex justify-between items-center animate-fade-in delay-100">
-            <!-- Hamburger Menu (Left) -->
-            <button class="group flex flex-col gap-[6px] w-8 cursor-pointer hover:opacity-70 transition-opacity" aria-label="Menu">
-                <span class="block w-6 h-[2px] bg-white"></span>
-                <span class="block w-6 h-[2px] bg-white"></span>
-                <span class="block w-6 h-[2px] bg-white"></span>
+        <!-- Header / Navigation -->
+        <header class="relative z-10 w-full px-6 md:px-12 pt-8 flex items-center justify-between animate-fade-in delay-100">
+            <!-- Left: Hamburger Menu -->
+            <button class="p-2 -ml-2 hover:opacity-70 transition-opacity duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded relative z-20" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                </svg>
             </button>
 
-            <!-- Centered Navigation Links (Hidden on mobile) -->
-            <nav class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-8 lg:gap-10">
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Home</a>
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Works</a>
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">About</a>
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Journal</a>
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Company</a>
-                <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Designers</a>
+            <!-- Center: Navigation Links (Absolutely centered for perfect alignment) -->
+            <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center space-x-8 lg:space-x-10 text-[15px] tracking-wide">
+                <a href="#" class="text-white/50 hover:text-white transition-colors duration-200">Home</a>
+                <a href="#" class="text-white hover:text-white/70 transition-colors duration-200">Works</a>
+                <a href="#" class="text-white hover:text-white/70 transition-colors duration-200">About</a>
+                <a href="#" class="text-white hover:text-white/70 transition-colors duration-200">Journal</a>
+                <a href="#" class="text-white hover:text-white/70 transition-colors duration-200">Company</a>
+                <a href="#" class="text-white hover:text-white/70 transition-colors duration-200">Designers</a>
             </nav>
 
-            <!-- Contact Link (Right) -->
-            <a href="#" class="text-sm lg:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">Contact</a>
+            <!-- Right: Contact -->
+            <a href="#" class="text-[15px] tracking-wide hover:opacity-70 transition-opacity duration-200 relative z-20">Contact</a>
         </header>
 
-        <!-- Middle Content (Slider Info) -->
-        <!-- Positioned absolutely in the center vertically -->
-        <div class="absolute top-1/2 left-0 w-full -translate-y-1/2 px-6 md:px-10 z-10 flex items-center justify-between animate-fade-in delay-300">
-            <div class="flex items-center">
-                <span class="text-sm md:text-base font-medium tracking-wide">1/6</span>
-                <!-- Horizontal Line -->
-                <div class="w-16 md:w-24 h-[1px] bg-white/60 mx-4 md:mx-6"></div>
-                <span class="text-sm md:text-base font-medium tracking-wide">e-dash Co., Ltd.</span>
+        <!-- Middle Content: Slider Info & Line -->
+        <div class="relative z-10 w-full px-6 md:px-12 flex items-center animate-fade-in-up delay-200">
+            <div class="flex items-center space-x-8 whitespace-nowrap">
+                <span class="text-base md:text-lg font-medium tracking-widest">1 / 6</span>
+                <span class="text-base md:text-lg font-medium tracking-widest">FUJIMOTO INC.</span>
             </div>
             
-            <a href="#" class="hidden sm:block text-sm md:text-base font-medium tracking-wide hover:opacity-70 transition-opacity">
+            <!-- Connecting Line -->
+            <div class="h-[1px] bg-white/40 flex-grow mx-6 md:mx-10"></div>
+            
+            <a href="#" class="text-base md:text-lg font-medium tracking-widest whitespace-nowrap hover:opacity-70 transition-opacity duration-200 group flex items-center">
                 See Work Detail
             </a>
         </div>
 
-        <!-- Bottom Content (Headline & Arrow) -->
-        <div class="relative z-10 px-6 pb-6 md:px-10 md:pb-8 flex items-end justify-between w-full mt-auto">
-            <!-- Huge Headline -->
-            <h1 class="text-[17vw] md:text-[14vw] font-bold leading-[0.75] tracking-tighter -ml-1 md:-ml-2 animate-fade-in-up delay-500 text-balance">
+        <!-- Bottom Content: Logo & Scroll Arrow -->
+        <div class="relative z-10 w-full px-6 md:px-12 pb-6 md:pb-10 flex items-end justify-between animate-fade-in-up delay-300">
+            <!-- Massive Logo -->
+            <h1 class="text-[5rem] sm:text-[8rem] md:text-[11rem] lg:text-[14rem] leading-[0.75] font-black tracking-logo lowercase select-none -ml-1 md:-ml-2">
                 workkit
             </h1>
-
-            <!-- Down Arrow Icon -->
-            <div class="pb-2 md:pb-6 animate-fade-in delay-700">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 md:w-10 md:h-10 opacity-90">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+            
+            <!-- Scroll Down Arrow -->
+            <button class="mb-2 md:mb-6 p-2 hover:opacity-70 hover:translate-y-2 transition-all duration-300 focus:outline-none" aria-label="Scroll down">
+                <svg width="24" height="36" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-9 md:w-8 md:h-12">
+                    <path d="M12 0V34M12 34L5 27M12 34L19 27" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
                 </svg>
-            </div>
+            </button>
         </div>
 
-    </main>
+    </section>
 
 </body>
 </html>
